@@ -1,0 +1,10 @@
+﻿@{
+    ViewData["Title"] = "Book a Journey";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="booking-form-root" data-api-base="@ViewData["ApiBase"]"></div>
+
+@section Scripts {
+    <script src="~/js/booking-form.js" asp-append-version="true"></script>
+}

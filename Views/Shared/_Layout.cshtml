@@ -1,0 +1,325 @@
+﻿@*<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AuthDemoWeb</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AuthDemoWeb.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">AuthDemoWeb</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Secure" asp-action="Index">Secure</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Secure" asp-action="CallApi">CallApi</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Secure" asp-action="Contacts">Contacts</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Logout">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="LoginRoute" asp-action="Index">Login</a>
+                            </li>
+                        }
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - AuthDemoWeb - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>*@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Classic Escapes Portal</title>
+
+    <!-- Google Fonts — loads async, no render blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Portal stylesheet — no CDN Tailwind, loads instantly -->
+    <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    @{
+        var isAuth = User.Identity?.IsAuthenticated ?? false;
+        var isCiam = User.FindFirst("iss")?.Value?.Contains("ciamlogin") == true;
+        var userName = User.FindFirst("preferred_username")?.Value
+        ?? User.FindFirst("email")?.Value
+        ?? User.Identity?.Name ?? "";
+        var namePart = userName.Contains("@") ? userName.Split('@')[0] : userName;
+        var initials = string.Join("", namePart
+        .Split(new[] { '.', '_', '-' }, StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(s => s.Length > 0 ? s[0].ToString().ToUpper() : ""));
+        if (initials.Length == 0 && namePart.Length > 0) initials = namePart[..1].ToUpper();
+        var currentPath = ViewContext.HttpContext.Request.Path.Value ?? "/";
+
+        // Pre-computed to avoid quote conflicts in style attributes
+        var avatarBg = isCiam ? "rgba(61,92,61,.12)" : "rgba(107,91,69,.12)";
+        var avatarColor = isCiam ? "#3D5C3D" : "#6B5B45";
+        var badgeClass = isCiam ? "badge-ext" : "badge-corp";
+        var badgeLabel = isCiam ? "Guest" : "Team";
+    }
+
+    @if (isAuth)
+    {
+        <div style="display:flex;height:100vh;overflow:hidden;">
+
+            <!-- ── Sidebar ── -->
+            <aside style="width:220px;flex-shrink:0;display:flex;flex-direction:column;background:#FFFFFF;border-right:1px solid #EDE8E0;">
+
+                <!-- Logo -->
+                <div style="padding:24px 20px 20px;border-bottom:1px solid #EDE8E0;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <div style="width:32px;height:32px;background:#6B5B45;border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#FAF7F2" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="serif" style="font-size:13px;font-weight:600;color:#2D2519;line-height:1.2;margin:0;">Classic Escapes</p>
+                            <p style="font-size:10px;color:#9A8A72;letter-spacing:.06em;text-transform:uppercase;margin:0;">Portal</p>
+                        </div>
+                    </div> 
+                </div>
+
+                <!-- Nav -->
+                <!--<nav style="flex:1;padding:12px 10px;overflow-y:auto;">
+                    <p style="font-size:9px;font-weight:600;color:#BDB0A0;text-transform:uppercase;letter-spacing:.12em;padding:8px 10px 6px;margin:0;">Navigation</p>
+
+                    <a href="/" class="nav-item @(currentPath == "/" ? "active" : "")">
+                        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        Dashboard
+                    </a>
+
+                    <a href="/Contacts" class="nav-item @(currentPath.StartsWith("/Contacts") ? "active" : "")">
+                        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Contacts
+                    </a>
+
+                    <a href="/Profile" class="nav-item @(currentPath.StartsWith("/Profile") ? "active" : "")">
+                        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        Profile
+                    </a>
+
+                    @*@if (!isCiam)
+                    {
+                        <p style="font-size:9px;font-weight:600;color:#BDB0A0;text-transform:uppercase;letter-spacing:.12em;padding:16px 10px 6px;margin:0;">Corporate</p>
+                        <a href="/Admin" class="nav-item @(currentPath.StartsWith("/Admin") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                            Admin
+                        </a>
+                    }*@
+                </nav>-->
+
+                <nav style="flex:1;padding:12px 10px;overflow-y:auto;">
+
+                    @if (!isCiam)
+                    {
+                        <p style="font-size:9px;font-weight:600;color:#BDB0A0;text-transform:uppercase;letter-spacing:.12em;padding:8px 10px 6px;margin:0;">Main</p>
+
+                        <a href="/" class="nav-item @(currentPath == "/" ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                            Dashboard
+                        </a>
+
+                        <p style="font-size:9px;font-weight:600;color:#BDB0A0;text-transform:uppercase;letter-spacing:.12em;padding:12px 10px 6px;margin:0;">Travel</p>
+
+                        <a href="/Travellers" class="nav-item @(currentPath.StartsWith("/Travellers") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            Travellers
+                        </a>
+
+                        <a href="/Bookings" class="nav-item @(currentPath.StartsWith("/Bookings") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                            Bookings
+                        </a>
+
+                        <a href="/ItineraryDetails" class="nav-item @(currentPath.StartsWith("/ItineraryDetails") ? "active" : "")">
+                           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                            Itinerary Details
+                        </a>
+
+                        <a href="/Contacts" class="nav-item @(currentPath.StartsWith("/Contacts") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            Contacts
+                        </a>
+
+                        <p style="font-size:9px;font-weight:600;color:#BDB0A0;text-transform:uppercase;letter-spacing:.12em;padding:12px 10px 6px;margin:0;">Operations</p>
+
+                        <a href="/Alerts" class="nav-item @(currentPath.StartsWith("/Alerts") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                            Alerts
+                        </a>
+
+                        <a href="/Exports" class="nav-item @(currentPath.StartsWith("/Exports") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            Exports
+                        </a>
+
+                   
+                        <p style="font-size:9px;font-weight:600;color:#BDB0A0;text-transform:uppercase;letter-spacing:.12em;padding:12px 10px 6px;margin:0;">Account</p>
+
+                        <a href="/Profile" class="nav-item @(currentPath.StartsWith("/Profile") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                            Profile
+                        </a>
+
+                        <a href="/Admin" class="nav-item @(currentPath.StartsWith("/Admin") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                            Admin
+                        </a>
+                    }
+                    else
+                    {
+                        @* CIAM Guest navigation *@
+                        <p style="font-size:9px;font-weight:600;color:#BDB0A0;text-transform:uppercase;letter-spacing:.12em;padding:8px 10px 6px;margin:0;">My Portal</p>
+
+                        <a href="/" class="nav-item @(currentPath == "/" ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                            Home
+                        </a>
+
+                        <a href="/Travellers" class="nav-item @(currentPath.StartsWith("/Travellers") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                            My Profile
+                        </a>
+
+                        <a href="/Bookings" class="nav-item @(currentPath.StartsWith("/Bookings") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                            My Bookings
+                        </a>
+
+                        <a href="/ItineraryDetails" class="nav-item @(currentPath.StartsWith("/ItineraryDetails") ? "active" : "")">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                           Itinerary Details
+                        </a>
+
+                        <a href="/BookingForm" class="nav-item @(currentPath.StartsWith("/BookingForm") ? "active" : "")" style="margin-top:8px;background:rgba(107,91,69,.06);border:1px solid rgba(107,91,69,.15);">
+                            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+                            Book a Journey
+                        </a>
+                    }
+                </nav>
+
+                <!-- User footer -->
+                <div style="padding:12px;border-top:1px solid #EDE8E0;">
+                    <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:2px;background:#FAF8F5;">
+                        <div style="width:32px;height:32px;border-radius:50%;background:@avatarBg;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:@avatarColor;flex-shrink:0;">
+                            @initials
+                        </div>
+                        <div style="flex:1;min-width:0;">
+                            <p style="font-size:12px;font-weight:500;color:#2D2519;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">@namePart</p>
+                            <span style="font-size:10px;padding:1px 7px;border-radius:20px;" class="@badgeClass">@badgeLabel</span>
+                        </div>
+                        <a href="/Logout" title="Sign out" style="color:#BDB0A0;flex-shrink:0;">
+                            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ── Main ── -->
+            <main style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+
+                <!-- Topbar -->
+                <header style="display:flex;align-items:center;justify-content:space-between;padding:16px 36px;border-bottom:1px solid #EDE8E0;background:#FFFFFF;flex-shrink:0;">
+                    <div>
+                        <h1 class="serif" style="font-size:20px;font-weight:600;color:#2D2519;margin:0;line-height:1.2;">@(ViewData["Title"] ?? "Portal")</h1>
+                        <p style="font-size:11px;color:#9A8A72;margin:2px 0 0;letter-spacing:.02em;">@DateTime.UtcNow.ToString("dddd, d MMMM yyyy")</p>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        @await RenderSectionAsync("TopbarActions", required: false)
+                    </div>
+                </header>
+
+                <!-- Gold accent rule -->
+                <hr class="gold-rule" style="margin:0;flex-shrink:0;" />
+
+                <!-- Page body -->
+                <div style="flex:1;overflow-y:auto;padding:32px 36px;" class="animate-fade">
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+    }
+    else
+    {
+        @RenderBody()
+    }
+
+    <!-- React production builds — load at bottom so DOM is ready -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+
+    <script>
+        window.__PORTAL__ = {
+            apiBase: '@(ViewData["ApiBase"] ?? "https://localhost:7131")',
+            isCiam:  @(isCiam ? "true" : "false")
+            user:    '@userName',
+        };
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

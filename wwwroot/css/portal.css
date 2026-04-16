@@ -1,0 +1,268 @@
+﻿/* portal.css — Classic Escapes Portal
+   Contains only the utility classes actually used in the layout and views.
+   Replaces the Tailwind CDN (no runtime JS, loads instantly). */
+
+/* ── Reset & base ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+h1, h2, h3, .serif {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.garamond {
+    font-family: 'EB Garamond', Georgia, serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: #FAF7F2;
+    color: #2D2519;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F0EDE8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #D4C5B0;
+    border-radius: 3px;
+}
+
+/* ── Texture overlay ───────────────────────────────────────────────────── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23FAF7F2'/%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23E8DDD0' opacity='0.4'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Layout ────────────────────────────────────────────────────────────── */
+.h-full {
+    height: 100%;
+}
+
+.h-screen {
+    height: 100vh;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.overflow-y-auto {
+    overflow-y: auto;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ── Components ────────────────────────────────────────────────────────── */
+.card {
+    background: #FFFFFF;
+    border: 1px solid #EDE8E0;
+    border-radius: 2px;
+    box-shadow: 0 1px 8px rgba(44,37,25,.06);
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D4C5B0, transparent);
+}
+
+.gold-rule {
+    height: 2px;
+    background: linear-gradient(90deg, #B8922A, #D4A843, #B8922A);
+    border: none;
+}
+
+/* ── Sidebar nav items ─────────────────────────────────────────────────── */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border-radius: 2px;
+    color: #7A6A52;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: all .15s;
+    letter-spacing: .01em;
+    border-left: 2px solid transparent;
+}
+
+    .nav-item:hover {
+        background: #F5F0EA;
+        color: #3D3320;
+    }
+
+    .nav-item.active {
+        background: #F5F0EA;
+        color: #6B5B45;
+        border-left-color: #B8922A;
+        padding-left: 12px;
+    }
+
+/* ── Badges ────────────────────────────────────────────────────────────── */
+.badge-corp {
+    background: rgba(107,91,69,.1);
+    color: #6B5B45;
+    border: 1px solid rgba(107,91,69,.2);
+}
+
+.badge-ext {
+    background: rgba(61,92,61,.1);
+    color: #3D5C3D;
+    border: 1px solid rgba(61,92,61,.2);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.btn-primary {
+    background: #6B5B45;
+    color: #FAF7F2;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-size: 12px;
+    transition: all .2s;
+}
+
+    .btn-primary:hover {
+        background: #4A3F32;
+    }
+
+.btn-ghost {
+    background: transparent;
+    color: #7A6A52;
+    border: 1px solid #D4C5B0;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 13px;
+    transition: all .15s;
+}
+
+    .btn-ghost:hover {
+        border-color: #9A8A72;
+        color: #3D3320;
+        background: #F5F0EA;
+    }
+
+.btn-danger {
+    background: transparent;
+    color: #8B4040;
+    border: 1px solid rgba(139,64,64,.25);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all .15s;
+}
+
+    .btn-danger:hover {
+        background: rgba(139,64,64,.08);
+    }
+
+/* ── Input ─────────────────────────────────────────────────────────────── */
+.inp {
+    width: 100%;
+    background: #FAFAF8;
+    border: 1px solid #DDD6CC;
+    border-radius: 2px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #2D2519;
+    outline: none;
+    transition: border-color .15s;
+    font-family: 'Inter', sans-serif;
+}
+
+    .inp:focus {
+        border-color: #B8922A;
+        box-shadow: 0 0 0 3px rgba(184,146,42,.08);
+    }
+
+    .inp::placeholder {
+        color: #BDB0A0;
+    }
+
+/* ── Table ─────────────────────────────────────────────────────────────── */
+.trow:hover {
+    background: #FAF8F5;
+}
+
+/* ── Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.animate-fade {
+    animation: fadeIn .3s ease-out;
+}
+
+.animate-up {
+    animation: slideUp .3s ease-out;
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}

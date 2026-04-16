@@ -1,0 +1,268 @@
+﻿@model List<Microsoft.Xrm.Sdk.Entity>
+
+@{
+    ViewData["Title"] = "Itinerary Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+
+<!-- for Tabls-->
+<div class="top-bar">
+
+    <!-- Search box -->
+    <!--
+    <input type="text" name="search" placeholder="Search reference or destination..." class="search-box" />
+
+     -->
+    <!-- Tabs -->
+    <form method="get" id="statusForm" class="tabs">
+
+        <input type="text" name="search"
+               value="@ViewBag.CurrentSearch"
+               placeholder="Search by City of Departure or Arrival..."
+               class="search-box" />
+<!--
+        <input type="text" name="search"
+               value="@ViewBag.CurrentSearch"
+               placeholder="Search by Departure Date and Arrival Date..."
+               class="search-box" />
+
+               -->
+
+     
+<!--
+      <button type="submit" name="status" value=""
+                class="tab @(string.IsNullOrEmpty(ViewBag.CurrentStatus) ? "active" : "")">
+            All
+        </button> -->
+    
+        <!--
+        <button type="submit" name="status" value="Enquiry"
+                class="tab @(ViewBag.CurrentStatus == "Enquiry" ? "active" : "")">
+            Enquiry
+    </button>-->
+        <!--
+        <button type="submit" name="status" value="Confirmed"
+                class="tab @(ViewBag.CurrentStatus == "Confirmed" ? "active" : "")">
+            Confirmed
+        </button>-->
+        <a href="/ItineraryDetails/Index" class="tab">All</a>
+        <a href="/ItineraryDetails/Index?status=enquiry" class="tab">Enquiry</a>
+        <a href="/ItineraryDetails/Index?status=confirmed" class="tab">Confirmed</a>
+        <a href="/ItineraryDetails/Index?status=cancelled" class="tab">Cancelled</a>
+        <a href="/ItineraryDetails/Index?status=completed" class="tab">Completed</a>
+        <!--
+        <button type="submit" name="status" value="Cancelled"
+                class="tab @(ViewBag.CurrentStatus == "Cancelled" ? "active" : "")">
+            Cancelled
+        </button>
+        <button type="submit" name="status" value="Completed"
+                class="tab @(ViewBag.CurrentStatus == "Completed" ? "active" : "")">
+            Completed
+        </button>
+        -->
+
+    </form>
+
+</div>
+
+
+<style>
+    .top-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f4f1ea;
+        padding: 15px;
+    }
+
+    /* Search box */
+    .search-box {
+        padding: 8px 12px;
+        width: 250px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    /* Tabs container */
+    .tabs {
+        display: flex;
+        gap: 5px;
+    }
+
+    /* Buttons */
+    .tab {
+        padding: 8px 15px;
+        border: 1px solid #ccc;
+        background: #eee;
+        color: #333;
+        cursor: pointer;
+        border-radius: 3px;
+    }
+
+        /* Active tab */
+        .tab.active {
+            background: #6c5a44;
+            color: #fff;
+            border-color: #6c5a44;
+        }
+
+        /* Hover effect */
+        .tab:hover {
+            background: #ddd;
+        }
+</style>
+<div class="table-card">
+    <table class="portal-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Version No.</th>
+                <th>Client Name</th>
+                <th>Client Email</th>
+                <th>Tour Name</th>
+                <th>Tour Code</th>
+                <th> Date of Departure </th>
+                <th>City of Departure </th>
+                <th>End Date</th>
+                <th>City of Arrival </th>
+                <th>Status </th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model == null || !Model.Any())
+            {
+                <tr>
+                    <td colspan="13" class="no-data">No itineraries found.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        
+                        <td>
+                            @(item.GetAttributeValue<string>("ce_itinerarytitlenumber") ?? "N/A")
+                        </td>
+                        <td>
+                            @(item.GetAttributeValue<string>("ce_versionno") ?? "N/A")
+                        </td>
+
+                        <td>
+                            @(item.GetAttributeValue<string>("ce_clientname") ?? "N/A")
+                        </td>
+
+                        <td>
+                            @(item.GetAttributeValue<string>("ce_clientnameemailid") ?? "N/A")
+                        </td>
+
+                        <td>
+                            @(item.GetAttributeValue<string>("ce_tourname") ?? "N/A")
+                        </td>
+
+                        <td>
+                            @(item.GetAttributeValue<string>("ce_tourcode") ?? "N/A")
+                        </td>
+
+
+
+                        <td>
+                            @{
+                                var departureDate = item.GetAttributeValue<DateTime?>("ce_dateofdeparture");
+                            }
+                            @(departureDate.HasValue? departureDate.Value.ToString("dd-MM-yyyy") : "N/A")
+                        </td>
+
+                        <td>
+                            @(item.GetAttributeValue<string>("ce_cityofdeparture") ?? "N/A")
+                        </td>
+                        <td>
+                            @{
+                                var endDate = item.GetAttributeValue<DateTime?>("ce_enddate");
+                            }
+                            @(endDate.HasValue? endDate.Value.ToString("dd-MM-yyyy") : "N/A")
+                        </td>
+                        <td>
+                            @(item.GetAttributeValue<string>("ce_cityofarrival") ?? "N/A")
+                        </td>
+
+                        <td>
+                            @{
+                                var status = item.GetAttributeValue<Microsoft.Xrm.Sdk.OptionSetValue>("ce_statusofitineraries");
+                            }
+                            @(item.FormattedValues.ContainsKey("ce_statusofitineraries")
+                                ? item.FormattedValues["ce_statusofitineraries"]
+                                : status != null ? status.Value.ToString() : "N/A")
+                        </td>
+                        
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .table-card {
+        background: #FFFFFF;
+        border: 1px solid #EDE8E0;
+        border-radius: 6px;
+        overflow-x: auto;
+        margin-top: 20px;
+    }
+
+    .portal-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        min-width: 1200px;
+    }
+
+        .portal-table thead {
+            background: #FAF8F5;
+        }
+
+        .portal-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 600;
+            color: #6B5B45;
+            font-size: 11px;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            border-bottom: 1px solid #EDE8E0;
+        }
+
+        .portal-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #F1ECE6;
+            color: #2D2519;
+        }
+
+        .portal-table tbody tr:hover {
+            background: #FAF7F2;
+            transition: background 0.2s ease;
+        }
+
+    .no-data {
+        text-align: center;
+        padding: 20px;
+        color: #888;
+        font-style: italic;
+    }
+</style> 
+
+
+
+
+
+
+<div id="itinerarydetails-root"></div>
+
+@section Scripts {
+    <script src="~/js/ItineraryDetails.js" asp-append-version="true"></script>
+}

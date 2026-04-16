@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "My Profile";
+    var isCiam = User.FindFirst("iss")?.Value?.Contains("ciamlogin") == true;
+    var userName = User.FindFirst("preferred_username")?.Value ?? User.FindFirst("email")?.Value ?? User.Identity?.Name ?? "";
+    var namePart = userName.Contains("@") ? userName.Split('@')[0] : userName;
+    var initials = string.Join("", namePart.Split(new[] { '.', '_', '-' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Take(2).Select(s => s.Length > 0 ? s[0].ToString().ToUpper() : ""));
+    if (initials.Length == 0 && namePart.Length > 0) initials = namePart[..1].ToUpper();
+}
+
+<div id="profile-root"
+     data-is-ciam="@isCiam.ToString().ToLower()"
+     data-user="@userName"
+     data-name="@namePart"
+     data-initials="@initials">
+</div>
+
+@section Scripts {
+    <script src="~/js/profile.js"></script>
+}
